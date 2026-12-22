@@ -67,7 +67,7 @@ class TouchTexture {
   drawPoint(point) {
     const pos = {
       x: point.x * this.width,
-      y: (1 - point.y) * this.height
+      y: (1 - point.y) * this.height,
     };
 
     let intensity = 1;
@@ -104,7 +104,7 @@ class GradientBackground {
     this.uniforms = {
       uTime: { value: 0 },
       uResolution: {
-        value: new THREE.Vector2(window.innerWidth, window.innerHeight)
+        value: new THREE.Vector2(window.innerWidth, window.innerHeight),
       },
       uColor1: { value: new THREE.Vector3(0.945, 0.353, 0.133) }, // F15A22 - Orange
       uColor2: { value: new THREE.Vector3(0.039, 0.055, 0.153) }, // 0a0e27 - Navy Blue
@@ -121,7 +121,7 @@ class GradientBackground {
       uGradientSize: { value: 1.0 }, // Control gradient size (smaller = more gradients)
       uGradientCount: { value: 6.0 }, // Number of gradient centers
       uColor1Weight: { value: 1.0 }, // Weight for color1 (orange) - reduce for more navy
-      uColor2Weight: { value: 1.0 } // Weight for color2 (navy) - increase for more navy
+      uColor2Weight: { value: 1.0 }, // Weight for color2 (navy) - increase for more navy
     };
   }
 
@@ -131,7 +131,7 @@ class GradientBackground {
       viewSize.width,
       viewSize.height,
       1,
-      1
+      1,
     );
 
     const material = new THREE.ShaderMaterial({
@@ -380,7 +380,7 @@ class GradientBackground {
               
               gl_FragColor = vec4(color, 1.0);
             }
-          `
+          `,
     });
 
     this.mesh = new THREE.Mesh(geometry, material);
@@ -402,7 +402,7 @@ class GradientBackground {
         viewSize.width,
         viewSize.height,
         1,
-        1
+        1,
       );
     }
     if (this.uniforms.uResolution) {
@@ -419,7 +419,7 @@ class App {
       powerPreference: "high-performance",
       alpha: false,
       stencil: false,
-      depth: false
+      depth: false,
     });
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Cap pixel ratio for performance
@@ -431,7 +431,7 @@ class App {
       45,
       window.innerWidth / window.innerHeight,
       0.1,
-      10000
+      10000,
     );
     this.camera.position.z = 50;
     this.scene = new THREE.Scene();
@@ -440,31 +440,32 @@ class App {
 
     this.touchTexture = new TouchTexture();
     this.gradientBackground = new GradientBackground(this);
-    this.gradientBackground.uniforms.uTouchTexture.value = this.touchTexture.texture;
+    this.gradientBackground.uniforms.uTouchTexture.value =
+      this.touchTexture.texture;
 
     // Color schemes
     this.colorSchemes = {
       1: {
         // Orange + Navy Blue
         color1: new THREE.Vector3(0.945, 0.353, 0.133), // F15A22 - Orange
-        color2: new THREE.Vector3(0.039, 0.055, 0.153) // 0a0e27 - Navy Blue
+        color2: new THREE.Vector3(0.039, 0.055, 0.153), // 0a0e27 - Navy Blue
       },
       2: {
         // Turquoise + Coral Red-Orange
         color1: new THREE.Vector3(1.0, 0.424, 0.314), // FF6C50 - Coral Red-Orange
-        color2: new THREE.Vector3(0.251, 0.878, 0.816) // 40E0D0 - Turquoise
+        color2: new THREE.Vector3(0.251, 0.878, 0.816), // 40E0D0 - Turquoise
       },
       3: {
         // Orange + Navy + Turquoise (identical to scheme 1 but with turquoise added)
         color1: new THREE.Vector3(0.945, 0.353, 0.133), // F15A22 - Orange
         color2: new THREE.Vector3(0.039, 0.055, 0.153), // 0a0e27 - Navy Blue
-        color3: new THREE.Vector3(0.251, 0.878, 0.816) // 40E0D0 - Turquoise
+        color3: new THREE.Vector3(0.251, 0.878, 0.816), // 40E0D0 - Turquoise
       },
       4: {
         // Based on Scheme 3: F26633 + 2D6B6D + D1AF9C
         color1: new THREE.Vector3(0.949, 0.4, 0.2), // F26633 - Orange/Coral
         color2: new THREE.Vector3(0.176, 0.42, 0.427), // 2D6B6D - Teal/Blue-Green
-        color3: new THREE.Vector3(0.82, 0.686, 0.612) // D1AF9C - Beige/Peach
+        color3: new THREE.Vector3(0.82, 0.686, 0.612), // D1AF9C - Beige/Peach
       },
       5: {
         // F15A22 + 004238 + F15A22 + 000000 + F15A22 + 000000
@@ -473,8 +474,17 @@ class App {
         color3: new THREE.Vector3(0.945, 0.353, 0.133), // F15A22 - Orange
         color4: new THREE.Vector3(0.0, 0.0, 0.0), // 000000 - Black
         color5: new THREE.Vector3(0.945, 0.353, 0.133), // F15A22 - Orange
-        color6: new THREE.Vector3(0.0, 0.0, 0.0) // 000000 - Black
-      }
+        color6: new THREE.Vector3(0.0, 0.0, 0.0), // 000000 - Black
+      },
+      6: {
+        // FFFFFF + 0006A8 + 002C94 + 4D88FF + 0011FF + 0055FF
+        color1: new THREE.Vector3(1, 1, 1), // FFFFFF - White
+        color2: new THREE.Vector3(0, 0.023529411764705882, 0.6588235294117647), // 0006A8 - Blue
+        color3: new THREE.Vector3(0, 0.17254901960784313, 0.5803921568627451), // 002C94 - Blue
+        color4: new THREE.Vector3(0.30196078431372547, 0.5333333333333333, 1), // 4D88FF - Light Blue
+        color5: new THREE.Vector3(0, 0.06666666666666667, 1), // 0011FF - Blue
+        color6: new THREE.Vector3(0, 0.3333333333333333, 1), // 0055FF - Light Blue
+      },
     };
     this.currentScheme = 1;
 
@@ -512,6 +522,14 @@ class App {
       uniforms.uColor4.value.copy(colors.color4); // 000000 - Black
       uniforms.uColor5.value.copy(colors.color5); // F15A22 - Orange
       uniforms.uColor6.value.copy(colors.color6); // 000000 - Black
+    } else if (scheme === 6) {
+      // Scheme 6: FFFFFF + 0006A8 + 002C94 + 4D88FF + 0011FF + 0055FF
+      uniforms.uColor1.value.copy(colors.color1); // FFFFFF - White
+      uniforms.uColor2.value.copy(colors.color2); // 0006A8 - Blue
+      uniforms.uColor3.value.copy(colors.color3); // 002C94 - Blue
+      uniforms.uColor4.value.copy(colors.color4); // 4D88FF - Light Blue
+      uniforms.uColor5.value.copy(colors.color5); // 0011FF - Blue
+      uniforms.uColor6.value.copy(colors.color6); // 0055FF - Light Blue
     } else {
       uniforms.uColor1.value.copy(colors.color1);
       uniforms.uColor2.value.copy(colors.color2);
@@ -641,7 +659,7 @@ class App {
   onMouseMove(ev) {
     this.mouse = {
       x: ev.clientX / window.innerWidth,
-      y: 1 - ev.clientY / window.innerHeight
+      y: 1 - ev.clientY / window.innerHeight,
     };
     this.touchTexture.addTouch(this.mouse);
   }
@@ -649,7 +667,7 @@ class App {
   getViewSize() {
     const fovInRadians = (this.camera.fov * Math.PI) / 180;
     const height = Math.abs(
-      this.camera.position.z * Math.tan(fovInRadians / 2) * 2
+      this.camera.position.z * Math.tan(fovInRadians / 2) * 2,
     );
     return { width: height * this.camera.aspect, height };
   }
@@ -748,7 +766,7 @@ function hexToRgb(hex) {
     ? {
         r: parseInt(result[1], 16) / 255,
         g: parseInt(result[2], 16) / 255,
-        b: parseInt(result[3], 16) / 255
+        b: parseInt(result[3], 16) / 255,
       }
     : null;
 }
@@ -762,7 +780,7 @@ function updateColorPickersFromScheme() {
     uniforms.uColor3.value,
     uniforms.uColor4.value,
     uniforms.uColor5.value,
-    uniforms.uColor6.value
+    uniforms.uColor6.value,
   ];
 
   colors.forEach((color, index) => {
@@ -872,7 +890,7 @@ document.addEventListener(
       animateCursor();
     }
   },
-  { once: false }
+  { once: false },
 );
 
 // Cursor animation starts on first mouse move
